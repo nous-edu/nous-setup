@@ -53,7 +53,7 @@ Detalle completo: `nous-docs/04-equipo-y-responsabilidades.md`.
 
 ## Pendiente
 
-- [ ] Mergear los PRs que cambian `rumbo-edu` → `nous-edu` en los 7 repos (.github-private#2, nous-docs#12, nous-infra#10, nous-api-core#24, nous-web#20, nous-notifications#11, nous-recommender#14).
+- [x] PRs del cambio `rumbo-edu` → `nous-edu` mergeados en los 7 repos.
 - [ ] Exigir 2FA: Settings → Authentication security (todos ya lo tienen).
 - [ ] Elegir logo entre `branding/nous-tres-versiones/` (emblema, rombo, inclinado), generar SVG final y subirlo en Settings → Profile. Borrar las demás carpetas de `branding/` cuando se elija.
 - [ ] Opcional: segundo owner de la organización (sugerido: ChrisOnfroy).
