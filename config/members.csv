@@ -1,0 +1,10 @@
+# usuario_github,equipo
+# Equipos válidos: maintainers, dotnet, node, java
+# Una persona puede estar en dos equipos: pon dos líneas.
+leonardo-200224,maintainers
+leonardo-200224,node
+rodriguezvjhona-droid,node
+ChrisOnfroy,dotnet
+KevinGo24,dotnet
+juanjo2409,dotnet
+IsaacRG5,java

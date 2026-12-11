@@ -1,0 +1,8 @@
+# Secretos y archivos locales
+*.env
+!config/org.env
+!**/.env.example
+**/azure/provision.env
+*.publishsettings
+.DS_Store
+node_modules/

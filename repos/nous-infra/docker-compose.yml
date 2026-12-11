@@ -1,0 +1,90 @@
+# Entorno local de Nous.
+# Requiere los repos clonados lado a lado (ver nous-docs/08-entorno-local.md).
+#   Solo dependencias:   docker compose up -d postgres azurite
+#   Todo el sistema:     docker compose --profile all up -d --build
+name: nous
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  azurite:
+    # Emulador local de Azure Blob Storage (las imágenes que en Azure van a Blob Storage)
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: azurite-blob --blobHost 0.0.0.0 --loose
+    ports: ["10000:10000"]
+    volumes:
+      - azurite:/data
+
+  api-core:
+    profiles: ["all"]
+    build: ../nous-api-core
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=postgres;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Search Path=core
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: nous-api-core
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      NOTIFICATIONS_URL: http://notifications:3001
+      WEB_URL: http://localhost:3000
+    ports: ["5080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  recommender:
+    profiles: ["all"]
+    build: ../nous-recommender
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}?currentSchema=recommender
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: nous-api-core
+      CORE_API_URL: http://api-core:8080
+      WEB_URL: http://localhost:3000
+    ports: ["8081:8081"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  notifications:
+    profiles: ["all"]
+    build: ../nous-notifications
+    environment:
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: nous-api-core
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+      AZURE_STORAGE_CONTAINER: images-local
+      RESEND_API_KEY: ${RESEND_API_KEY}
+      MAIL_FROM: ${MAIL_FROM}
+      WEB_URL: http://localhost:3000
+    ports: ["3001:3001"]
+    depends_on: [azurite]
+
+  web:
+    profiles: ["all"]
+    build:
+      context: ../nous-web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5080
+        NEXT_PUBLIC_RECOMMENDER_URL: http://localhost:8081
+        NEXT_PUBLIC_NOTIFICATIONS_URL: http://localhost:3001
+    ports: ["3000:3000"]
+    depends_on: [api-core, recommender, notifications]
+
+volumes:
+  pgdata:
+  azurite:

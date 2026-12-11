@@ -1,0 +1,54 @@
+# Responsable de cada tarea. Formato: repositorio|título exacto del issue|usuarios separados por coma
+# Ver nous-docs/04-equipo-y-responsabilidades.md
+nous-docs|Leer en equipo la arquitectura hexagonal y resolver dudas|ChrisOnfroy
+nous-docs|Preparar guion y presentación de la demo final|leonardo-200224
+nous-docs|Publicar contrato OpenAPI v1 de api-core|KevinGo24
+nous-docs|Wireframes en Figma: portal estudiante, portal universidad y admin|rodriguezvjhona-droid,leonardo-200224
+nous-docs|Validar visión y alcance del MVP con todo el equipo|leonardo-200224
+nous-docs|Completar nombres y usuarios del equipo en 04-equipo|leonardo-200224
+nous-infra|Dominio propio y HTTPS|leonardo-200224
+nous-infra|Despliegue de producción en Azure de todos los servicios|leonardo-200224
+nous-infra|Crear la infraestructura en Azure con provision.sh y primer despliegue de staging|leonardo-200224
+nous-infra|Crear la suscripción de Azure y la alerta de presupuesto|leonardo-200224
+nous-infra|Docker Compose local con PostgreSQL y todos los servicios|leonardo-200224
+nous-api-core|Scaffold de la solución .NET 10 con arquitectura hexagonal|ChrisOnfroy
+nous-api-core|Dockerfile de api-core para el entorno local|ChrisOnfroy
+nous-api-core|Pruebas de arquitectura con NetArchTest|ChrisOnfroy
+nous-api-core|Registro e inicio de sesión con JWT y roles|ChrisOnfroy
+nous-api-core|Workflow de despliegue a Azure funcionando|leonardo-200224
+nous-api-core|Modelo de datos y migraciones iniciales|KevinGo24
+nous-api-core|Seed de datos de ejemplo|KevinGo24
+nous-api-core|Endpoints del catálogo de carreras|KevinGo24
+nous-api-core|Búsqueda de programas con filtros y paginación|KevinGo24
+nous-api-core|Registro de universidad con estado pendiente de verificación|juanjo2409
+nous-api-core|Detalle de universidad con sus programas|juanjo2409
+nous-api-core|Portal universidad: editar perfil institucional|juanjo2409
+nous-api-core|Portal universidad: CRUD de programas académicos|juanjo2409
+nous-api-core|Panel admin: aprobar o rechazar universidades|juanjo2409
+nous-api-core|Favoritos del estudiante|juanjo2409
+nous-api-core|Solicitudes de información de estudiante a universidad|juanjo2409
+nous-api-core|Pruebas de integración de endpoints críticos|ChrisOnfroy,KevinGo24,juanjo2409
+nous-web|Scaffold Next.js con TypeScript, Tailwind y ESLint|rodriguezvjhona-droid
+nous-web|Layout base y componentes UI reutilizables|rodriguezvjhona-droid
+nous-web|Login y registro de estudiante y universidad|rodriguezvjhona-droid
+nous-web|Cliente HTTP y manejo de sesión JWT|rodriguezvjhona-droid
+nous-web|Página de inicio y buscador de carreras|rodriguezvjhona-droid
+nous-web|Resultados de búsqueda con filtros|rodriguezvjhona-droid
+nous-web|Detalle de carrera, programa y universidad|rodriguezvjhona-droid
+nous-web|Interfaz del test vocacional y resultados|rodriguezvjhona-droid
+nous-web|Mis favoritos y comparador de programas|rodriguezvjhona-droid
+nous-web|Portal universidad: dashboard y perfil institucional|leonardo-200224
+nous-web|Portal universidad: gestión de programas|leonardo-200224
+nous-web|Panel de administración|leonardo-200224
+nous-web|Responsive, accesibilidad y SEO básico|rodriguezvjhona-droid,leonardo-200224
+nous-notifications|Scaffold del servicio Express con TypeScript y arquitectura hexagonal|leonardo-200224
+nous-notifications|Subida de logos e imágenes a Azure Blob Storage|leonardo-200224
+nous-notifications|Envío de correos transaccionales|leonardo-200224
+nous-notifications|Plantillas de correo|leonardo-200224
+nous-recommender|Scaffold Spring Boot con Java 21, Maven y arquitectura hexagonal|IsaacRG5
+nous-recommender|Diseñar el test vocacional (modelo RIASEC)|IsaacRG5
+nous-recommender|Modelo de datos y banco de preguntas|IsaacRG5
+nous-recommender|Responder el test y calcular el perfil|IsaacRG5
+nous-recommender|Recomendar carreras consultando api-core|IsaacRG5
+nous-recommender|Historial de resultados del estudiante|IsaacRG5
+nous-recommender|Pruebas unitarias del algoritmo de puntuación|IsaacRG5
