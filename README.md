@@ -21,6 +21,8 @@ repos/<nombre>/         contenido inicial de cada repositorio
 scripts/asignaciones.txt responsable de cada issue
 branding/               propuestas de logo (aún no se elige)
 ESTADO.md               estado actual y tareas pendientes
+REPORTE-EQUIPO.md       qué hace cada integrante, qué le falta y quién bloquea a quién
+scripts/reporte-equipo.py regenera REPORTE-EQUIPO.md desde GitHub
 ```
 
 ## Pasos
@@ -45,3 +47,14 @@ ESTADO.md               estado actual y tareas pendientes
 
 Se puede volver a ejecutar el script cuando quieras (por ejemplo al agregar integrantes o issues
 al backlog): lo que ya existe no se duplica.
+
+## Ver cómo va el equipo
+
+```bash
+python3 scripts/reporte-equipo.py   # actualiza REPORTE-EQUIPO.md con los datos actuales de GitHub
+git add REPORTE-EQUIPO.md && git commit -m "docs: reporte del equipo" && git push
+```
+
+El reporte muestra los **cuellos de botella** (tareas que tienen a otros esperando), el resumen por persona
+y el detalle de cada integrante: qué está haciendo, sus ramas y PRs, qué le falta y de quién depende.
+Las dependencias salen de la línea *Necesita antes* de cada issue.
